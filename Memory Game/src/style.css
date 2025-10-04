@@ -1,0 +1,257 @@
+/* --- CONFIGURAÇÕES GLOBAIS E VARIÁVEIS --- */
+
+:root {
+    --primary-color: #e74c3c;
+    /* Vermelho Paixão */
+    --primary-hover-color: #c0392b;
+    /* Vermelho mais escuro */
+    --secondary-color: #ffffff;
+    --background-color: #f7f9fc;
+    /* Branco gelo, quase branco */
+    --text-color-dark: #34495e;
+    /* Cinza azulado escuro */
+    --text-color-light: #ffffff;
+    --shadow-color: rgba(44, 62, 80, 0.15);
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* --- TELA 1: MENU PRINCIPAL --- */
+
+#main-menu .menu-content {
+    max-width: 500px;
+}
+
+#main-menu p {
+    font-size: 1.2em;
+    color: #7f8c8d;
+    margin-bottom: 2.5rem;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 30px;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--text-color-light);
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+button:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-3px);
+}
+
+button svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+#surprise-button {
+    background-color: #3498db;
+    /* Azul para diferenciar */
+}
+
+#surprise-button:hover {
+    background-color: #2980b9;
+}
+
+
+/* --- TELA 2: JOGO DA MEMÓRIA --- */
+
+.game-controls {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.memory-game {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    perspective: 1200px;
+}
+
+.memory-card {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+}
+
+.memory-card.flip {
+    transform: rotateY(180deg);
+}
+
+.front-face,
+.back-face {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: var(--border-radius);
+    backface-visibility: hidden;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+.back-face {
+    background-color: var(--primary-color);
+    font-size: 4em;
+    color: var(--secondary-color);
+}
+
+.front-face {
+    background-color: var(--secondary-color);
+    transform: rotateY(180deg);
+}
+
+.front-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* --- TELA 3: MENSAGEM SURPRESA & MODAIS --- */
+
+.message-box,
+.victory-content,
+#phrase-modal {
+    background: var(--secondary-color);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px var(--shadow-color);
+    max-width: 500px;
+}
+
+.message-box .icon,
+.victory-content .icon {
+    display: inline-block;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.message-box .icon svg,
+.victory-content .icon svg {
+    width: 60px;
+    height: 60px;
+}
+
+h2 {
+    font-size: 2em;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--text-color-dark);
+}
+
+.message-box p,
+.victory-content p,
+#modal-text {
+    font-size: 1.2em;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+#modal-text {
+    color: var(--primary-color);
+}
+
+#back-button {
+    background-color: #7f8c8d;
+}
+
+#back-button:hover {
+    background-color: #6c757d;
+}
+
+
+/* --- MODAL OVERLAY --- */
+
+#modal-overlay,
+#victory-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 20, 30, 0.7);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+#modal-overlay {
+    z-index: 15;
+    background: none;
+}
+
+#victory-modal {
+    z-index: 30;
+}
+
+#modal-overlay:not(.hidden),
+#victory-modal:not(.hidden) {
+    opacity: 1;
+    pointer-events: all;
+}
+
+#phrase-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+}
